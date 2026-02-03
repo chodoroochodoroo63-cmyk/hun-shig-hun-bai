@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Төрсөн өдрийн мэнд</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Arial', sans-serif;
+        overflow: hidden;
+    }
+
+    h1 {
+        color: white;
+        font-size: 42px;
+        margin-bottom: 30px;
+        text-shadow: 0 0 15px rgba(255,255,255,0.8);
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px white; }
+        to { text-shadow: 0 0 25px #ff4081; }
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 40px;
+        background: #ff4081;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(255,64,129,0.8);
+        transition: transform 0.2s;
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+
+    .message {
+        margin-top: 25px;
+        color: white;
+        font-size: 22px;
+        text-align: center;
+        max-width: 80%;
+        text-shadow: 1px 1px 4px black;
+        animation: fadeIn 0.6s;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 22px;
+        animation: fly 2.5s linear;
+        pointer-events: none;
+    }
+
+    @keyframes fly {
+        from {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-300px) scale(0.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Төрсөн өдрийн мэнд хүргэе 🎉</h1>
+
+<button onclick="magic()">Би танд хэлэх үг байна ❤️</button>
+
+<div class="message" id="msg"></div>
+
+<script>
+    const messages = [
+        "Хайрт ээждээ төрсөн өдрийн хамгийн сайхан мэндийг хүргэе 💐",
+        "Таны инээмсэглэл манай гэрийн хамгийн гоё гэрэл юм ✨",
+        "Эрүүл энх, урт удаан, аз жаргалтай амьдралыг хүсье ❤️",
+        "Үр чинь таныг зүрх сэтгэлээрээ маш их хайрладаг шүү 💖",
+        "Та бол дэлхийн хамгийн мундаг ээж 🌍💝"
+    ];
+
+    function magic() {
+        const msg = document.getElementById("msg");
+        const random = Math.floor(Math.random() * messages.length);
+        msg.textContent = messages[random];
+
+        for (let i = 0; i < 25; i++) {
+            createHeart();
+        }
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 2500);
+    }
+</script>
+
+</body>
+</html>
